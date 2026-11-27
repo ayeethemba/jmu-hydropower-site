@@ -1,0 +1,64 @@
+---
+import { Calendar, Clock, FileText } from "@lucide/astro";
+import { deliverables } from "../data/deliverables";
+import { withBase } from "../lib/url";
+import SectionHeader from "./SectionHeader.astro";
+
+const sorted = [...deliverables].sort((a, b) => a.dueISO.localeCompare(b.dueISO));
+---
+
+<section id="deliverables" class="py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <SectionHeader
+      eyebrow="Timeline & Deliverables"
+      title="Competition milestones"
+      intro="Key submission dates from the official rules. Team reports and presentations will be posted here as they are submitted."
+    />
+
+    <ol class="mt-12 border-l-2 border-slate-200">
+      {
+        sorted.map((d) => (
+          <li class="relative pb-10 pl-8 last:pb-0">
+            <span
+              class:list={[
+                "absolute top-1.5 -left-[9px] size-4 rounded-full border-2 border-white ring-2",
+                d.file ? "bg-jmu-purple ring-jmu-purple" : "bg-white ring-slate-300",
+              ]}
+              aria-hidden="true"
+            />
+            <div class="flex flex-col gap-4 rounded-lg border border-slate-200 p-5 sm:flex-row sm:items-start sm:justify-between">
+              <div class="min-w-0">
+                <p class="flex items-center gap-2 text-sm font-semibold text-jmu-purple">
+                  <Calendar class="size-4" aria-hidden="true" />
+                  <time datetime={d.dueISO}>{d.due}</time>
+                </p>
+                <h3 class="mt-1 text-lg font-semibold">
+                  {d.title}
+                  {d.optional && <span class="ml-2 align-middle text-xs font-medium text-slate-500">(optional)</span>}
+                </h3>
+                <p class="mt-1 text-sm leading-relaxed text-slate-600">{d.description}</p>
+                <p class="mt-3 inline-block rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                  {d.challenge}
+                </p>
+              </div>
+              <div class="shrink-0">
+                {d.file ? (
+                  <a
+                    href={withBase(d.file)}
+                    class="inline-flex items-center gap-2 rounded-md bg-jmu-purple px-4 py-2 text-sm font-semibold text-white transition hover:bg-jmu-purple-dark"
+                  >
+                    <FileText class="size-4" aria-hidden="true" /> {d.fileLabel ?? "View submission"}
+                  </a>
+                ) : (
+                  <span class="inline-flex items-center gap-2 rounded-md bg-slate-100 px-4 py-2 text-sm font-medium text-slate-500">
+                    <Clock class="size-4" aria-hidden="true" /> Upcoming
+                  </span>
+                )}
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

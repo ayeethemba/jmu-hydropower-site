@@ -1,0 +1,19 @@
+{
+  "name": "jmu-hydropower-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "extract-team": "python3 scripts/extract_team.py"
+  },
+  "dependencies": {
+    "@lucide/astro": "1.70.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "tailwindcss": "^4.3.5"
+  }
+}

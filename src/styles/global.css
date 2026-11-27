@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  /* JMU brand: Royal Purple + Gold, plus a water-blue accent for hydropower. */
+  --color-jmu-purple: #450084;
+  --color-jmu-purple-dark: #2e0058;
+  --color-jmu-purple-light: #f3eef8;
+  --color-jmu-gold: #cbb677;
+  --color-jmu-gold-light: #f6f1e1;
+  --color-water: #0e6ba8;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* clear the sticky navbar on anchor jumps */
+  }
+
+  body {
+    @apply bg-white font-sans text-slate-700 antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-slate-900;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-jmu-purple;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

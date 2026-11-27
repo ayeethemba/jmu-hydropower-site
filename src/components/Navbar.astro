@@ -1,0 +1,76 @@
+---
+import { Menu, X } from "@lucide/astro";
+import { withBase } from "../lib/url";
+
+const links = [
+  { href: "#about", label: "About" },
+  { href: "#challenges", label: "Challenges" },
+  { href: "#deliverables", label: "Deliverables" },
+  { href: "#team", label: "Team" },
+  { href: "#resources", label: "Resources" },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Primary">
+    <a href="#top" class="flex items-center gap-3">
+      <img src={withBase("images/branding/jmu-logo.png")} alt="JMU" width="72" height="24" class="h-6 w-auto" />
+      <span class="hidden border-l border-slate-300 pl-3 text-sm font-semibold tracking-wide text-slate-900 sm:inline">
+        Hydropower Collegiate Competition
+      </span>
+      <span class="border-l border-slate-300 pl-3 text-sm font-semibold text-slate-900 sm:hidden">HCC 2027</span>
+    </a>
+
+    <ul class="hidden items-center gap-7 md:flex">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} class="text-sm font-medium text-slate-600 transition-colors hover:text-jmu-purple">
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <button
+      id="nav-toggle"
+      type="button"
+      class="rounded p-2 text-slate-700 md:hidden"
+      aria-controls="mobile-nav"
+      aria-expanded="false"
+      aria-label="Open menu"
+    >
+      <Menu class="nav-open-icon size-5" aria-hidden="true" />
+      <X class="nav-close-icon hidden size-5" aria-hidden="true" />
+    </button>
+  </nav>
+
+  <ul id="mobile-nav" class="hidden border-t border-slate-200 bg-white px-4 py-2 md:hidden">
+    {
+      links.map((l) => (
+        <li>
+          <a href={l.href} class="block py-2.5 text-sm font-medium text-slate-700 hover:text-jmu-purple">
+            {l.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</header>
+
+<script>
+  const toggle = document.getElementById("nav-toggle")!;
+  const menu = document.getElementById("mobile-nav")!;
+
+  function setOpen(open: boolean) {
+    menu.classList.toggle("hidden", !open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    toggle.querySelector(".nav-open-icon")?.classList.toggle("hidden", open);
+    toggle.querySelector(".nav-close-icon")?.classList.toggle("hidden", !open);
+  }
+
+  toggle.addEventListener("click", () => setOpen(menu.classList.contains("hidden")));
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+</script>

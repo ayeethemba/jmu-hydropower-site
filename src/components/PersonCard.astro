@@ -1,0 +1,51 @@
+---
+import { initials, withBase } from "../lib/url";
+
+interface Props {
+  name: string;
+  photo?: string;
+  /** Small label above the name (class year or advisor role). */
+  label: string;
+  /** Lines below the name (majors/minors or affiliation). */
+  details: { term?: string; value: string }[];
+}
+
+const { name, photo, label, details } = Astro.props;
+---
+
+<article class="group overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+  <div class="aspect-[4/5] overflow-hidden bg-jmu-purple-light">
+    {
+      photo ? (
+        <img
+          src={withBase(photo)}
+          alt={`Headshot of ${name}`}
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover object-[center_20%] transition duration-300 group-hover:scale-[1.03]"
+        />
+      ) : (
+        <div class="flex h-full w-full flex-col items-center justify-center gap-2" role="img" aria-label={`${name}, photo coming soon`}>
+          <span class="font-serif text-5xl font-bold text-jmu-purple/40">{initials(name)}</span>
+          <span class="text-xs font-medium tracking-wide text-jmu-purple/50 uppercase">Photo coming soon</span>
+        </div>
+      )
+    }
+  </div>
+  <div class="p-5">
+    <p class="text-xs font-semibold tracking-[0.15em] text-jmu-purple uppercase">{label}</p>
+    <h3 class="mt-1 text-lg font-semibold">{name}</h3>
+    {
+      details.length > 0 && (
+        <dl class="mt-3 space-y-1.5 text-sm leading-snug text-slate-600">
+          {details.map((d) => (
+            <div>
+              {d.term && <dt class="inline font-medium text-slate-800">{d.term}: </dt>}
+              <dd class="inline">{d.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+  </div>
+</article>

@@ -1,0 +1,82 @@
+---
+import { Droplets, Landmark, Trophy, Zap } from "@lucide/astro";
+import SectionHeader from "./SectionHeader.astro";
+
+// Figures from the 2027 HCC rules, Sections 1.2 and 1.3.
+const stats = [
+  { value: "80,000+", label: "Non-powered dams in the United States", icon: Landmark },
+  { value: "1.41 GW", label: "Estimated in-conduit hydropower potential nationwide", icon: Zap },
+  { value: "$245K", label: "Total competition prize pool", icon: Trophy },
+];
+
+const themes = [
+  {
+    title: "Non-Powered Dams",
+    body: "Adding generation to existing dam structures can be a cost-efficient way to produce electricity.",
+  },
+  {
+    title: "In-Conduit Hydropower",
+    body: "Capturing energy from municipal water supply, irrigation canals, cooling systems, and wastewater conduits.",
+  },
+  {
+    title: "Pumped Storage Hydropower",
+    body: "The U.S. pumped storage fleet provides most of the nation's utility-scale energy storage capacity.",
+  },
+];
+---
+
+<section id="about" class="py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-3">
+        <SectionHeader eyebrow="About the Competition" title="Solving real hydropower challenges" />
+        <div class="mt-6 space-y-4 text-lg leading-relaxed text-slate-600">
+          <p>
+            The Hydropower Collegiate Competition (HCC) is run by the U.S. Department of Energy's Hydropower and
+            Hydrokinetic Office with the National Laboratory of the Rockies and the Hydropower Foundation.
+            Established in 2022, it invites interdisciplinary student teams to tackle complex hydropower problems
+            with direct input from industry.
+          </p>
+          <p>
+            Over the 2026-27 academic year, our team will select a real hydropower site, design a facility or
+            component for it, and work with industry professionals and our community, then present the results at
+            the Final Event in May 2027.
+          </p>
+        </div>
+      </div>
+
+      <dl class="grid gap-4 self-start lg:col-span-2">
+        {
+          stats.map(({ value, label, icon: Icon }) => (
+            <div class="flex items-center gap-4 rounded-lg border border-slate-200 p-5">
+              <div class="rounded-md bg-jmu-purple-light p-3 text-jmu-purple">
+                <Icon class="size-6" aria-hidden="true" />
+              </div>
+              <div>
+                <dt class="sr-only">{label}</dt>
+                <dd class="font-serif text-2xl font-bold text-slate-900">{value}</dd>
+                <dd class="text-sm text-slate-600">{label}</dd>
+              </div>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="mt-16">
+      <h3 class="flex items-center gap-2 text-xl font-semibold">
+        <Droplets class="size-5 text-water" aria-hidden="true" /> 2027 Competition Themes
+      </h3>
+      <div class="mt-6 grid gap-6 md:grid-cols-3">
+        {
+          themes.map((t) => (
+            <div class="border-l-4 border-jmu-gold bg-slate-50 p-6">
+              <h4 class="font-semibold text-slate-900">{t.title}</h4>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">{t.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

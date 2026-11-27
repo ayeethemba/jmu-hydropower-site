@@ -1,0 +1,49 @@
+---
+import { withBase } from "../lib/url";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t-4 border-jmu-gold bg-jmu-purple-dark text-purple-100">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
+    <div class="md:col-span-2">
+      <div class="flex items-center gap-5">
+        <img
+          src={withBase("images/branding/jmu-logo.png")}
+          alt="James Madison University"
+          width="120"
+          height="40"
+          class="h-10 w-auto rounded bg-white p-1"
+          loading="lazy"
+        />
+        <img
+          src={withBase("images/branding/usdoe.png")}
+          alt="U.S. Department of Energy"
+          width="56"
+          height="56"
+          class="size-14 rounded-full bg-white p-1"
+          loading="lazy"
+        />
+      </div>
+      <p class="mt-6 max-w-xl text-sm leading-relaxed text-purple-200">
+        The Hydropower Collegiate Competition is sponsored by the U.S. Department of Energy. This website is
+        maintained by the James Madison University team and is not an official Department of Energy website.
+      </p>
+    </div>
+
+    <div class="text-sm">
+      <h2 class="font-sans text-xs font-semibold tracking-[0.18em] text-jmu-gold uppercase">On this page</h2>
+      <ul class="mt-4 space-y-2">
+        <li><a href="#about" class="hover:text-white">About</a></li>
+        <li><a href="#challenges" class="hover:text-white">Challenges</a></li>
+        <li><a href="#deliverables" class="hover:text-white">Deliverables</a></li>
+        <li><a href="#team" class="hover:text-white">Team</a></li>
+        <li><a href="#resources" class="hover:text-white">Resources</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="mx-auto max-w-6xl px-4 py-5 text-xs text-purple-300 sm:px-6">
+      © {year} JMU Hydropower Collegiate Competition Team · Harrisonburg, Virginia · Website by Themba Chika
+    </p>
+  </div>
+</footer>

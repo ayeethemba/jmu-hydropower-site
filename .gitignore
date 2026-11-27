@@ -1,0 +1,25 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# python
+__pycache__/
+.venv*/
+
+# logs / env
+npm-debug.log*
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.playwright-mcp/
+
+# source assets (kept local; team cards PDF has personal metadata)
+raw_assets/

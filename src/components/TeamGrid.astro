@@ -1,0 +1,40 @@
+---
+import { advisors, students, type Student } from "../data/team";
+import PersonCard from "./PersonCard.astro";
+import SectionHeader from "./SectionHeader.astro";
+
+function studentDetails(s: Student) {
+  const out: { term: string; value: string }[] = [];
+  if (s.majors.length) out.push({ term: s.majors.length > 1 ? "Majors" : "Major", value: s.majors.join("; ") });
+  if (s.minors.length) out.push({ term: s.minors.length > 1 ? "Minors" : "Minor", value: s.minors.join(", ") });
+  return out;
+}
+---
+
+<section id="team" class="bg-slate-50 py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <SectionHeader
+      eyebrow="Our Team"
+      title="Students, advisors, and mentors"
+      intro="An interdisciplinary group drawing on Integrated Science and Technology, Geography, Computer Science, and more, supported by JMU faculty and hydropower industry professionals."
+    />
+
+    <h3 class="mt-14 text-xl font-semibold">Advisors & Mentors</h3>
+    <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        advisors.map((a) => (
+          <PersonCard name={a.name} photo={a.photo} label={a.role} details={[{ value: a.affiliation }]} />
+        ))
+      }
+    </div>
+
+    <h3 class="mt-16 text-xl font-semibold">Student Team</h3>
+    <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        students.map((s) => (
+          <PersonCard name={s.name} photo={s.photo} label={s.year} details={studentDetails(s)} />
+        ))
+      }
+    </div>
+  </div>
+</section>

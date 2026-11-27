@@ -1,0 +1,43 @@
+---
+import { ArrowRight, Download } from "@lucide/astro";
+import { withBase } from "../lib/url";
+---
+
+<section id="top" class="relative isolate overflow-hidden bg-jmu-purple-dark">
+  <img
+    src={withBase("images/branding/east-campus.jpg")}
+    alt=""
+    width="820"
+    height="273"
+    class="absolute inset-0 -z-10 h-full w-full object-cover"
+    fetchpriority="high"
+  />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-jmu-purple-dark/95 via-jmu-purple/85 to-jmu-purple/60"></div>
+
+  <div class="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+    <p class="text-sm font-semibold tracking-[0.2em] text-jmu-gold uppercase">
+      U.S. Department of Energy · 2027 Competition
+    </p>
+    <h1 class="mt-4 max-w-3xl text-4xl leading-tight font-bold text-white sm:text-5xl">
+      James Madison University Hydropower Collegiate Competition Team
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-purple-100">
+      An interdisciplinary team of JMU students siting, designing, and building community support for
+      next-generation hydropower in the 2027 Hydropower Collegiate Competition.
+    </p>
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a
+        href="#team"
+        class="inline-flex items-center gap-2 rounded-md bg-jmu-gold px-5 py-3 text-sm font-semibold text-jmu-purple-dark shadow-sm transition hover:bg-white"
+      >
+        Meet the Team <ArrowRight class="size-4" aria-hidden="true" />
+      </a>
+      <a
+        href={withBase("docs/HCC-2027-Rules.pdf")}
+        class="inline-flex items-center gap-2 rounded-md border border-white/40 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+      >
+        <Download class="size-4" aria-hidden="true" /> Competition Rules
+      </a>
+    </div>
+  </div>
+</section>
