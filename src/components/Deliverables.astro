@@ -35,7 +35,7 @@ const markers = [...new Map(sorted.map((d) => [d.dueISO, d])).values()].map((d) 
       {
         months.map((m) => (
           <div class="absolute top-6 h-8 border-l border-ink/40" style={`left:${m.left}%`}>
-            <span class="label absolute -top-6 left-1.5 text-slate-500">{m.m} 2027</span>
+            <span class="label absolute -top-6 left-1.5 text-fg-subtle">{m.m} 2027</span>
           </div>
         ))
       }
@@ -57,20 +57,20 @@ const markers = [...new Map(sorted.map((d) => [d.dueISO, d])).values()].map((d) 
     <ol class="mt-8 border-t border-ink md:mt-4">
       {
         sorted.map((d, i) => (
-          <li class="group grid gap-x-8 gap-y-2 border-b border-rule py-6 transition-colors hover:bg-white/70 md:grid-cols-12 md:items-baseline md:px-3">
-            <span class="label text-jmu-gold-deep md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
+          <li class="group grid gap-x-8 gap-y-2 border-b border-rule py-6 transition-colors hover:bg-surface/70 md:grid-cols-12 md:items-baseline md:px-3">
+            <span class="label text-accent-ink md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
             <time datetime={d.dueISO} class="font-mono text-sm font-medium text-jmu-purple md:col-span-2">
               {d.due}
             </time>
             <div class="md:col-span-6">
               <h3 class="text-xl font-medium">
                 {d.title}
-                {d.optional && <span class="label ml-2 align-middle text-[10px] text-slate-500">Optional</span>}
+                {d.optional && <span class="label ml-2 align-middle text-[10px] text-fg-subtle">Optional</span>}
               </h3>
-              <p class="mt-1 text-sm leading-relaxed text-slate-600">{d.description}</p>
+              <p class="mt-1 text-sm leading-relaxed text-fg-muted">{d.description}</p>
             </div>
             <div class="flex items-center justify-between gap-4 md:col-span-3 md:justify-end">
-              <span class="label text-[10px] text-slate-500">{d.challenge}</span>
+              <span class="label text-[10px] text-fg-subtle">{d.challenge}</span>
               {d.file ? (
                 <a
                   href={withBase(d.file)}
@@ -79,7 +79,7 @@ const markers = [...new Map(sorted.map((d) => [d.dueISO, d])).values()].map((d) 
                   {d.fileLabel ?? "View"} <ArrowUpRight class="size-3.5" aria-hidden="true" />
                 </a>
               ) : (
-                <span class="inline-flex items-center gap-1.5 border border-rule px-2.5 py-1 font-mono text-[11px] text-slate-500">
+                <span class="inline-flex items-center gap-1.5 border border-rule px-2.5 py-1 font-mono text-[11px] text-fg-subtle">
                   <Clock class="size-3" aria-hidden="true" /> Upcoming
                 </span>
               )}

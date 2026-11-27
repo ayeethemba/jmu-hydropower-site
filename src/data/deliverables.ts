@@ -77,7 +77,7 @@ export const deliverables: Deliverable[] = [
     id: "final-event",
     title: "Final Presentation, Poster, and Quick Pitch",
     challenge: "Final Event",
-    due: "May 4-6, 2027",
+    due: "May 4–6, 2027",
     dueISO: "2027-05-04",
     description: "Final presentation, Siting and Design Poster, and 90-second Quick Pitch at the Final Event and Grand Prize.",
   },

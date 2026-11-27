@@ -5,25 +5,73 @@
   The page reads like an engineering drawing set: drafting paper, a fine
   survey grid, topographic flow lines, numbered sheets, mono title-block
   labels. JMU Royal Purple is the ink; Gold is the single sharp accent.
+
+  Tokens follow three layers (see docs/brand-guidelines.md):
+    1. Primitives  raw brand values. Do not use directly in components.
+    2. Semantic    role-based aliases. Use these in components.
+    3. Component   values scoped to one pattern (grid, ticks, hero wash).
+  Every text/background pairing below meets WCAG AA (4.5:1) at body size;
+  ratios are noted next to each text token.
 */
 
 @theme {
-  --color-ink: #2a0650; /* deep JMU purple used as "drawing ink" */
-  --color-jmu-purple: #450084;
-  --color-jmu-purple-dark: #1f0340;
-  --color-jmu-purple-light: #efe9f6;
-  --color-jmu-gold: #cbb677;
-  --color-jmu-gold-deep: #9c8540;
-  --color-jmu-gold-light: #f4efdf;
-  --color-paper: #f8f6f0;
-  --color-paper-deep: #efebe1;
-  --color-rule: #d9d3c4; /* hairlines on paper */
+  /* ---------- 1. Primitives ---------- */
+  --color-purple-950: #1f0340;
+  --color-purple-900: #2a0650;
+  --color-purple-700: #450084; /* JMU Royal Purple */
+  --color-purple-50: #efe9f6;
+
+  --color-gold-400: #cbb677; /* JMU Gold */
+  --color-gold-700: #7a6526; /* gold darkened for text on light backgrounds */
+  --color-gold-50: #f4efdf;
+
+  --color-paper-50: #f8f6f0;
+  --color-paper-100: #efebe1;
+  --color-paper-300: #d9d3c4;
+
+  /* purple-tinted neutrals, replacing Tailwind's blue-grey slate */
+  --color-neutral-900: #2d2836;
+  --color-neutral-700: #4b4555;
+  --color-neutral-500: #635c6e;
+
+  --color-lilac-50: #f5f0fa;
+  --color-lilac-200: #d3c8e2;
+  --color-lilac-400: #a698bb;
+
+  /* ---------- 2. Semantic ---------- */
+  /* brand */
+  --color-jmu-purple: var(--color-purple-700);
+  --color-jmu-purple-dark: var(--color-purple-950);
+  --color-jmu-purple-light: var(--color-purple-50);
+  --color-jmu-gold: var(--color-gold-400);
+  --color-jmu-gold-light: var(--color-gold-50);
+  --color-ink: var(--color-purple-900); /* headings on light; dark section bg */
+
+  /* surfaces */
+  --color-paper: var(--color-paper-50); /* page background */
+  --color-paper-deep: var(--color-paper-100); /* placeholders, recessed areas */
+  --color-surface: #ffffff; /* cards on paper */
+  --color-rule: var(--color-paper-300); /* hairlines on paper */
+
+  /* text on light surfaces (ratios vs paper / paper-deep) */
+  --color-fg: var(--color-neutral-900); /* 13.2 / 12.0 body */
+  --color-fg-muted: var(--color-neutral-700); /* 8.5 / 7.7 descriptions */
+  --color-fg-subtle: var(--color-neutral-500); /* 5.9 / 5.4 tags, metadata */
+  --color-accent-ink: var(--color-gold-700); /* 5.2 / 4.8 gold labels */
+
+  /* text on dark surfaces (ratios vs ink / purple-dark) */
+  --color-on-dark: var(--color-lilac-50); /* 15.1 / 16.4 */
+  --color-on-dark-muted: var(--color-lilac-200); /* 10.6 / 11.5 body */
+  --color-on-dark-subtle: var(--color-lilac-400); /* 6.3 / 6.8 fine print */
+
   --color-water: #2f6f9f;
 
+  /* ---------- typography ---------- */
   --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Newsreader", ui-serif, Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
+  /* ---------- motion ---------- */
   --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-draw: draw 2.4s cubic-bezier(0.4, 0, 0.2, 1) both;
   --animate-drift: drift 28s linear infinite;
@@ -56,14 +104,26 @@
   }
 }
 
+/* ---------- 3. Component tokens ---------- */
+:root {
+  --nav-height: 4rem;
+  --grid-size: 24px;
+  --grid-line: color-mix(in srgb, var(--color-jmu-purple) 4.5%, transparent);
+  --grid-line-inverse: color-mix(in srgb, white 5%, transparent);
+  --tick-size: 10px;
+  --tick-color: var(--color-accent-ink);
+  --focus-ring: var(--color-jmu-purple);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem; /* clear the sticky navbar on anchor jumps */
+    /* clear the sticky navbar for anchor jumps and keyboard focus */
+    scroll-padding-top: calc(var(--nav-height) + 1rem);
   }
 
   body {
-    @apply bg-paper font-sans text-[15px] text-slate-700 antialiased sm:text-base;
+    @apply bg-paper font-sans text-[15px] text-fg antialiased sm:text-base;
     font-feature-settings: "ss01";
   }
 
@@ -81,7 +141,14 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-jmu-purple;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  /* Dark sections: purple focus rings vanish on ink, so switch to gold. */
+  .on-dark {
+    --focus-ring: var(--color-jmu-gold);
+    --tick-color: var(--color-jmu-gold);
   }
 }
 
@@ -89,15 +156,30 @@
   /* Fine survey grid on drafting paper. */
   .survey-grid {
     background-image:
-      linear-gradient(to right, rgb(69 0 132 / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(69 0 132 / 0.045) 1px, transparent 1px);
-    background-size: 24px 24px;
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
   }
   .survey-grid-inverse {
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-    background-size: 24px 24px;
+      linear-gradient(to right, var(--grid-line-inverse) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line-inverse) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+  }
+
+  /* Hero wash over the duotone campus photo. */
+  .hero-wash {
+    background:
+      radial-gradient(
+        120% 90% at 85% 10%,
+        color-mix(in srgb, var(--color-jmu-purple) 55%, transparent),
+        transparent 60%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-jmu-purple-dark) 55%, transparent),
+        color-mix(in srgb, var(--color-jmu-purple-dark) 96%, transparent) 78%
+      );
   }
 
   /* Mono label used for sheet numbers, figure captions, and metadata. */
@@ -113,9 +195,9 @@
   .ticks::after {
     content: "";
     position: absolute;
-    width: 10px;
-    height: 10px;
-    border-color: var(--color-jmu-gold-deep);
+    width: var(--tick-size);
+    height: var(--tick-size);
+    border-color: var(--tick-color);
     pointer-events: none;
   }
   .ticks::before {

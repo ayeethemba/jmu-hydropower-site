@@ -34,8 +34,8 @@ const { name, photo, fig, label, role, details } = Astro.props;
           role="img"
           aria-label={`${name}, photo coming soon`}
         >
-          <span class="font-serif text-6xl font-medium text-jmu-purple/30 italic">{initials(name)}</span>
-          <span class="label text-[10px] text-jmu-purple/50">Photo pending</span>
+          <span class="font-serif text-6xl font-medium text-jmu-purple/45 italic">{initials(name)}</span>
+          <span class="label text-[10px] text-fg-subtle">Photo pending</span>
         </div>
       )
     }
@@ -46,15 +46,15 @@ const { name, photo, fig, label, role, details } = Astro.props;
       )
     }
   </div>
-  <figcaption class="flex-1 border-x border-b border-rule bg-white px-4 py-4">
+  <figcaption class="flex-1 border-x border-b border-rule bg-surface px-4 py-4">
     <p class="label text-[10px] text-jmu-purple">{label}</p>
     <h3 class="mt-1 text-xl leading-tight font-medium">{name}</h3>
     {
       details.length > 0 && (
-        <dl class="mt-3 space-y-1.5 text-[13px] leading-snug text-slate-600">
+        <dl class="mt-3 space-y-1.5 text-[13px] leading-snug text-fg-muted">
           {details.map((d) => (
             <div>
-              {d.term && <dt class="inline font-semibold text-slate-800">{d.term}: </dt>}
+              {d.term && <dt class="inline font-semibold text-fg">{d.term}: </dt>}
               <dd class="inline">{d.value}</dd>
             </div>
           ))}

@@ -15,16 +15,16 @@ import SectionHeader from "./SectionHeader.astro";
           <li class="md:col-span-8 md:col-start-5">
             <a
               href={withBase(r.file)}
-              class="ticks group grid grid-cols-[auto_1fr_auto] items-center gap-6 border border-ink bg-white p-6 transition hover:bg-ink sm:p-8"
+              class="ticks group grid grid-cols-[auto_1fr_auto] items-center gap-6 border border-ink bg-surface p-6 transition hover:bg-ink sm:p-8"
             >
               <div class="flex flex-col items-center gap-1 text-jmu-purple group-hover:text-jmu-gold">
                 <FileText class="size-8" aria-hidden="true" strokeWidth={1.25} />
-                <span class="label text-[9px]">Doc {String(i + 1).padStart(2, "0")}</span>
+                <span class="label text-[10px]">Doc {String(i + 1).padStart(2, "0")}</span>
               </div>
               <div class="min-w-0">
                 <h3 class="text-2xl font-medium group-hover:text-white">{r.title}</h3>
-                <p class="mt-1.5 text-sm leading-relaxed text-slate-600 group-hover:text-purple-100/80">{r.description}</p>
-                <p class="label mt-3 text-[10px] text-jmu-gold-deep group-hover:text-jmu-gold">{r.meta}</p>
+                <p class="mt-1.5 text-sm leading-relaxed text-fg-muted group-hover:text-on-dark-muted">{r.description}</p>
+                <p class="label mt-3 text-[10px] text-accent-ink group-hover:text-jmu-gold">{r.meta}</p>
               </div>
               <span class="flex size-11 items-center justify-center rounded-full border border-ink text-ink transition group-hover:border-jmu-gold group-hover:bg-jmu-gold">
                 <ArrowDown class="size-5" aria-hidden="true" />

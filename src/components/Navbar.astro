@@ -28,9 +28,9 @@ const links = [
           <li>
             <a
               href={l.href}
-              class="group flex items-baseline gap-1.5 rounded px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:text-jmu-purple"
+              class="group flex items-baseline gap-1.5 rounded px-3 py-2 text-sm font-medium text-fg transition-colors hover:text-jmu-purple"
             >
-              <span class="font-mono text-[10px] text-jmu-gold-deep transition-colors group-hover:text-jmu-purple">
+              <span class="font-mono text-[10px] text-accent-ink transition-colors group-hover:text-jmu-purple">
                 {l.n}
               </span>
               {l.label}
@@ -58,7 +58,7 @@ const links = [
       links.map((l) => (
         <li>
           <a href={l.href} class="flex items-baseline gap-3 py-3 text-base font-medium text-ink">
-            <span class="font-mono text-xs text-jmu-gold-deep">{l.n}</span>
+            <span class="font-mono text-xs text-accent-ink">{l.n}</span>
             {l.label}
           </a>
         </li>
