@@ -1,16 +1,59 @@
 @import "tailwindcss";
 
-@theme {
-  /* JMU brand: Royal Purple + Gold, plus a water-blue accent for hydropower. */
-  --color-jmu-purple: #450084;
-  --color-jmu-purple-dark: #2e0058;
-  --color-jmu-purple-light: #f3eef8;
-  --color-jmu-gold: #cbb677;
-  --color-jmu-gold-light: #f6f1e1;
-  --color-water: #0e6ba8;
+/*
+  Design direction: "hydrological survey sheet".
+  The page reads like an engineering drawing set: drafting paper, a fine
+  survey grid, topographic flow lines, numbered sheets, mono title-block
+  labels. JMU Royal Purple is the ink; Gold is the single sharp accent.
+*/
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+@theme {
+  --color-ink: #2a0650; /* deep JMU purple used as "drawing ink" */
+  --color-jmu-purple: #450084;
+  --color-jmu-purple-dark: #1f0340;
+  --color-jmu-purple-light: #efe9f6;
+  --color-jmu-gold: #cbb677;
+  --color-jmu-gold-deep: #9c8540;
+  --color-jmu-gold-light: #f4efdf;
+  --color-paper: #f8f6f0;
+  --color-paper-deep: #efebe1;
+  --color-rule: #d9d3c4; /* hairlines on paper */
+  --color-water: #2f6f9f;
+
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-draw: draw 2.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+  --animate-drift: drift 28s linear infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 @layer base {
@@ -20,13 +63,21 @@
   }
 
   body {
-    @apply bg-white font-sans text-slate-700 antialiased;
+    @apply bg-paper font-sans text-[15px] text-slate-700 antialiased sm:text-base;
+    font-feature-settings: "ss01";
   }
 
   h1,
   h2,
-  h3 {
-    @apply font-serif text-slate-900;
+  h3,
+  h4 {
+    @apply font-serif text-ink;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    @apply bg-jmu-gold text-ink;
   }
 
   :focus-visible {
@@ -34,8 +85,61 @@
   }
 }
 
+@layer components {
+  /* Fine survey grid on drafting paper. */
+  .survey-grid {
+    background-image:
+      linear-gradient(to right, rgb(69 0 132 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(69 0 132 / 0.045) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .survey-grid-inverse {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Mono label used for sheet numbers, figure captions, and metadata. */
+  .label {
+    @apply font-mono text-[11px] font-medium tracking-[0.14em] uppercase;
+  }
+
+  /* Corner registration ticks, like the crop marks on a drawing sheet. */
+  .ticks {
+    position: relative;
+  }
+  .ticks::before,
+  .ticks::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--color-jmu-gold-deep);
+    pointer-events: none;
+  }
+  .ticks::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1.5px solid;
+    border-left: 1.5px solid;
+  }
+  .ticks::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1.5px solid;
+    border-right: 1.5px solid;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

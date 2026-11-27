@@ -3,29 +3,36 @@ import { Menu, X } from "@lucide/astro";
 import { withBase } from "../lib/url";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#challenges", label: "Challenges" },
-  { href: "#deliverables", label: "Deliverables" },
-  { href: "#team", label: "Team" },
-  { href: "#resources", label: "Resources" },
+  { href: "#about", label: "About", n: "01" },
+  { href: "#challenges", label: "Challenges", n: "02" },
+  { href: "#deliverables", label: "Schedule", n: "03" },
+  { href: "#team", label: "Team", n: "04" },
+  { href: "#resources", label: "Documents", n: "05" },
 ];
 ---
 
-<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-  <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Primary">
+<header class="sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur-md">
+  <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8" aria-label="Primary">
     <a href="#top" class="flex items-center gap-3">
       <img src={withBase("images/branding/jmu-logo.png")} alt="JMU" width="72" height="24" class="h-6 w-auto" />
-      <span class="hidden border-l border-slate-300 pl-3 text-sm font-semibold tracking-wide text-slate-900 sm:inline">
-        Hydropower Collegiate Competition
+      <span class="h-6 w-px bg-rule" aria-hidden="true"></span>
+      <span class="label text-ink">
+        <span class="hidden sm:inline">Hydropower Collegiate Competition</span>
+        <span class="sm:hidden">HCC 2027</span>
       </span>
-      <span class="border-l border-slate-300 pl-3 text-sm font-semibold text-slate-900 sm:hidden">HCC 2027</span>
     </a>
 
-    <ul class="hidden items-center gap-7 md:flex">
+    <ul class="hidden items-center gap-1 lg:flex">
       {
         links.map((l) => (
           <li>
-            <a href={l.href} class="text-sm font-medium text-slate-600 transition-colors hover:text-jmu-purple">
+            <a
+              href={l.href}
+              class="group flex items-baseline gap-1.5 rounded px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:text-jmu-purple"
+            >
+              <span class="font-mono text-[10px] text-jmu-gold-deep transition-colors group-hover:text-jmu-purple">
+                {l.n}
+              </span>
               {l.label}
             </a>
           </li>
@@ -36,7 +43,7 @@ const links = [
     <button
       id="nav-toggle"
       type="button"
-      class="rounded p-2 text-slate-700 md:hidden"
+      class="rounded p-2 text-ink lg:hidden"
       aria-controls="mobile-nav"
       aria-expanded="false"
       aria-label="Open menu"
@@ -46,11 +53,12 @@ const links = [
     </button>
   </nav>
 
-  <ul id="mobile-nav" class="hidden border-t border-slate-200 bg-white px-4 py-2 md:hidden">
+  <ul id="mobile-nav" class="hidden border-t border-rule bg-paper px-4 py-2 lg:hidden">
     {
       links.map((l) => (
         <li>
-          <a href={l.href} class="block py-2.5 text-sm font-medium text-slate-700 hover:text-jmu-purple">
+          <a href={l.href} class="flex items-baseline gap-3 py-3 text-base font-medium text-ink">
+            <span class="font-mono text-xs text-jmu-gold-deep">{l.n}</span>
             {l.label}
           </a>
         </li>

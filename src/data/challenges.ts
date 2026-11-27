@@ -16,12 +16,15 @@ export interface Challenge {
   weight: string;
   summary: string;
   icon: ChallengeIcon;
+  /** Share of the final score (core challenges only); drives the score bar. */
+  scorePct?: number;
   optional?: boolean;
 }
 
 export const challenges: Challenge[] = [
   {
     id: "siting",
+    scorePct: 35,
     title: "Siting Challenge",
     weight: "35% of final score",
     summary:
@@ -30,6 +33,7 @@ export const challenges: Challenge[] = [
   },
   {
     id: "design",
+    scorePct: 40,
     title: "Design Challenge",
     weight: "40% of final score",
     summary:
@@ -38,6 +42,7 @@ export const challenges: Challenge[] = [
   },
   {
     id: "community",
+    scorePct: 25,
     title: "Community Connections Challenge",
     weight: "25% of final score",
     summary:

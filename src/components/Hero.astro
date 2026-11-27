@@ -1,43 +1,86 @@
 ---
-import { ArrowRight, Download } from "@lucide/astro";
+import { ArrowDown, Download } from "@lucide/astro";
 import { withBase } from "../lib/url";
+import Contours from "./Contours.astro";
+
+// Title-block rows, like the corner block on an engineering drawing.
+const titleBlock = [
+  { k: "Project", v: "Hydropower Collegiate Competition" },
+  { k: "Sponsor", v: "U.S. Department of Energy" },
+  { k: "Institution", v: "James Madison University" },
+  { k: "Season", v: "2026–27 · Final Event May 2027" },
+];
 ---
 
-<section id="top" class="relative isolate overflow-hidden bg-jmu-purple-dark">
+<section id="top" class="relative isolate overflow-hidden bg-jmu-purple-dark text-white">
+  <!-- campus photo, pushed into a purple duotone so its low resolution reads as texture -->
   <img
     src={withBase("images/branding/east-campus.jpg")}
     alt=""
     width="820"
     height="273"
-    class="absolute inset-0 -z-10 h-full w-full object-cover"
+    class="absolute inset-0 -z-30 h-full w-full object-cover opacity-35 mix-blend-luminosity grayscale"
     fetchpriority="high"
   />
-  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-jmu-purple-dark/95 via-jmu-purple/85 to-jmu-purple/60"></div>
+  <div class="absolute inset-0 -z-20 bg-[radial-gradient(120%_90%_at_85%_10%,rgb(69_0_132/0.55),transparent_60%),linear-gradient(180deg,rgb(31_3_64/0.55),rgb(31_3_64/0.96)_78%)]"></div>
+  <Contours class="absolute inset-0 -z-10 h-full w-full text-jmu-gold/45" lines={22} />
 
-  <div class="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
-    <p class="text-sm font-semibold tracking-[0.2em] text-jmu-gold uppercase">
-      U.S. Department of Energy · 2027 Competition
-    </p>
-    <h1 class="mt-4 max-w-3xl text-4xl leading-tight font-bold text-white sm:text-5xl">
-      James Madison University Hydropower Collegiate Competition Team
-    </h1>
-    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-purple-100">
-      An interdisciplinary team of JMU students siting, designing, and building community support for
-      next-generation hydropower in the 2027 Hydropower Collegiate Competition.
-    </p>
-    <div class="mt-10 flex flex-wrap gap-4">
-      <a
-        href="#team"
-        class="inline-flex items-center gap-2 rounded-md bg-jmu-gold px-5 py-3 text-sm font-semibold text-jmu-purple-dark shadow-sm transition hover:bg-white"
+  <div class="mx-auto grid max-w-7xl gap-14 px-4 pt-20 pb-16 sm:px-8 sm:pt-28 lg:grid-cols-12 lg:pb-24">
+    <div class="lg:col-span-8">
+      <p class="label animate-rise text-jmu-gold">James Madison University · DOE HCC 2027</p>
+      <h1
+        class="mt-6 animate-rise text-[2.75rem] leading-[0.98] font-medium text-white [animation-delay:120ms] sm:text-7xl lg:text-[5.5rem]"
       >
-        Meet the Team <ArrowRight class="size-4" aria-hidden="true" />
-      </a>
-      <a
-        href={withBase("docs/HCC-2027-Rules.pdf")}
-        class="inline-flex items-center gap-2 rounded-md border border-white/40 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-      >
-        <Download class="size-4" aria-hidden="true" /> Competition Rules
-      </a>
+        Siting the next<br class="hidden sm:block" /> generation of{" "}
+        <em class="font-normal text-jmu-gold italic">hydropower</em>.
+      </h1>
+      <p class="mt-8 max-w-xl animate-rise text-lg leading-relaxed text-purple-100/85 [animation-delay:240ms]">
+        An interdisciplinary JMU team competing in the U.S. Department of Energy's 2027 Hydropower Collegiate
+        Competition: selecting a real site, designing for it, and connecting with the industry and community
+        around it.
+      </p>
+      <div class="mt-10 flex animate-rise flex-wrap gap-3 [animation-delay:360ms]">
+        <a
+          href="#team"
+          class="inline-flex items-center gap-2 bg-jmu-gold px-5 py-3 text-sm font-semibold text-ink transition hover:bg-white"
+        >
+          Meet the team <ArrowDown class="size-4" aria-hidden="true" />
+        </a>
+        <a
+          href={withBase("docs/HCC-2027-Rules.pdf")}
+          class="inline-flex items-center gap-2 border border-white/35 px-5 py-3 text-sm font-semibold text-white transition hover:border-jmu-gold hover:text-jmu-gold"
+        >
+          <Download class="size-4" aria-hidden="true" /> Competition rules
+        </a>
+      </div>
     </div>
+
+    <!-- drawing title block -->
+    <dl
+      class="ticks animate-rise self-end border border-white/25 bg-jmu-purple-dark/60 text-sm backdrop-blur-sm [animation-delay:520ms] lg:col-span-4"
+    >
+      {
+        titleBlock.map((r) => (
+          <div class="grid grid-cols-[6.5rem_1fr] border-b border-white/15 last:border-b-0">
+            <dt class="label border-r border-white/15 px-3 py-2.5 text-[10px] text-jmu-gold/90">{r.k}</dt>
+            <dd class="px-3 py-2.5 text-purple-50">{r.v}</dd>
+          </div>
+        ))
+      }
+      <div class="grid grid-cols-3 border-t border-white/25 text-center">
+        <div class="border-r border-white/15 px-2 py-2.5">
+          <span class="label block text-[9px] text-jmu-gold/80">Sheet</span>
+          <span class="font-mono text-xs">00 / 05</span>
+        </div>
+        <div class="border-r border-white/15 px-2 py-2.5">
+          <span class="label block text-[9px] text-jmu-gold/80">Teams</span>
+          <span class="font-mono text-xs">Up to 15</span>
+        </div>
+        <div class="px-2 py-2.5">
+          <span class="label block text-[9px] text-jmu-gold/80">Rules rev.</span>
+          <span class="font-mono text-xs">Sep 2026</span>
+        </div>
+      </div>
+    </dl>
   </div>
 </section>

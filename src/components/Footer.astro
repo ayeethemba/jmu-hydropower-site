@@ -1,18 +1,33 @@
 ---
 import { withBase } from "../lib/url";
+import Contours from "./Contours.astro";
 const year = new Date().getFullYear();
+
+const links = [
+  { href: "#about", label: "About", n: "01" },
+  { href: "#challenges", label: "Challenges", n: "02" },
+  { href: "#deliverables", label: "Schedule", n: "03" },
+  { href: "#team", label: "Team", n: "04" },
+  { href: "#resources", label: "Documents", n: "05" },
+];
 ---
 
-<footer class="border-t-4 border-jmu-gold bg-jmu-purple-dark text-purple-100">
-  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
-    <div class="md:col-span-2">
-      <div class="flex items-center gap-5">
+<footer class="relative isolate overflow-hidden bg-jmu-purple-dark text-purple-100">
+  <Contours class="absolute inset-0 -z-10 h-full w-full text-white/10" lines={12} animate={false} seed={7} />
+  <div class="h-1 bg-jmu-gold" aria-hidden="true"></div>
+
+  <div class="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-8 md:grid-cols-12">
+    <div class="md:col-span-7">
+      <p class="font-serif text-3xl leading-tight font-medium text-white sm:text-4xl">
+        JMU Hydropower<br />Collegiate Competition Team
+      </p>
+      <div class="mt-8 flex items-center gap-5">
         <img
           src={withBase("images/branding/jmu-logo.png")}
           alt="James Madison University"
           width="120"
           height="40"
-          class="h-10 w-auto rounded bg-white p-1"
+          class="h-10 w-auto bg-white p-1.5"
           loading="lazy"
         />
         <img
@@ -24,26 +39,33 @@ const year = new Date().getFullYear();
           loading="lazy"
         />
       </div>
-      <p class="mt-6 max-w-xl text-sm leading-relaxed text-purple-200">
+      <p class="mt-8 max-w-xl text-sm leading-relaxed text-purple-200/80">
         The Hydropower Collegiate Competition is sponsored by the U.S. Department of Energy. This website is
         maintained by the James Madison University team and is not an official Department of Energy website.
       </p>
     </div>
 
-    <div class="text-sm">
-      <h2 class="font-sans text-xs font-semibold tracking-[0.18em] text-jmu-gold uppercase">On this page</h2>
-      <ul class="mt-4 space-y-2">
-        <li><a href="#about" class="hover:text-white">About</a></li>
-        <li><a href="#challenges" class="hover:text-white">Challenges</a></li>
-        <li><a href="#deliverables" class="hover:text-white">Deliverables</a></li>
-        <li><a href="#team" class="hover:text-white">Team</a></li>
-        <li><a href="#resources" class="hover:text-white">Resources</a></li>
+    <nav class="md:col-span-4 md:col-start-9" aria-label="Footer">
+      <h2 class="label border-t border-white/25 pt-3 text-jmu-gold">Sheet index</h2>
+      <ul class="mt-4">
+        {
+          links.map((l) => (
+            <li class="border-b border-white/10">
+              <a href={l.href} class="flex items-baseline gap-4 py-2.5 text-sm transition hover:pl-1 hover:text-white">
+                <span class="font-mono text-[11px] text-jmu-gold/80">{l.n}</span>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
       </ul>
-    </div>
+    </nav>
   </div>
+
   <div class="border-t border-white/10">
-    <p class="mx-auto max-w-6xl px-4 py-5 text-xs text-purple-300 sm:px-6">
-      © {year} JMU Hydropower Collegiate Competition Team · Harrisonburg, Virginia · Website by Themba Chika
-    </p>
+    <div class="label mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-[10px] text-purple-300 sm:flex-row sm:justify-between sm:px-8">
+      <span>© {year} JMU HCC Team · Harrisonburg, Virginia</span>
+      <span>Website by Themba Chika</span>
+    </div>
   </div>
 </footer>

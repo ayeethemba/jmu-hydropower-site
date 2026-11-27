@@ -1,0 +1,76 @@
+---
+/**
+ * Topographic / streamflow line field, generated at build time.
+ * Every wave uses an integer number of cycles across one tile width, so two
+ * tiles side by side join seamlessly and the group can drift forever.
+ */
+interface Props {
+  lines?: number;
+  class?: string;
+  /** Stroke colour (any CSS colour). */
+  stroke?: string;
+  /** Animate: draw-in on load, then slow drift. */
+  animate?: boolean;
+  seed?: number;
+}
+
+const { lines = 18, class: className = "", stroke = "currentColor", animate = true, seed = 1 } = Astro.props;
+
+const W = 1200;
+const H = 600;
+const STEP = 12;
+const TAU = Math.PI * 2;
+
+function rand(n: number) {
+  const x = Math.sin(n * 12.9898 + seed * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+const phases = [rand(1) * TAU, rand(2) * TAU, rand(3) * TAU];
+
+const paths = Array.from({ length: lines }, (_, i) => {
+  const t = i / (lines - 1);
+  const base = 40 + t * (H - 80);
+  // lines bunch together toward the middle, like contours over a steep reach
+  const amp = 1 + Math.sin(t * Math.PI) * 1.6;
+  const pts: string[] = [];
+  for (let x = 0; x <= W * 2; x += STEP) {
+    const u = x / W;
+    const y =
+      base +
+      amp *
+        (26 * Math.sin(TAU * 1 * u + phases[0] + i * 0.32) +
+          11 * Math.sin(TAU * 2 * u + phases[1] - i * 0.21) +
+          5 * Math.sin(TAU * 5 * u + phases[2] + i * 0.5));
+    pts.push(`${x === 0 ? "M" : "L"}${x} ${y.toFixed(1)}`);
+  }
+  return { d: pts.join(""), major: i % 5 === 0, delay: i * 70 };
+});
+---
+
+<svg
+  class={className}
+  viewBox={`0 0 ${W} ${H}`}
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+>
+  <g class:list={[animate && "animate-drift"]} style="will-change: transform; transform-box: fill-box">
+    {
+      paths.map((p) => (
+        <path
+          d={p.d}
+          fill="none"
+          stroke={stroke}
+          stroke-width={p.major ? 1.4 : 0.7}
+          stroke-opacity={p.major ? 0.9 : 0.55}
+          vector-effect="non-scaling-stroke"
+          pathLength="1"
+          stroke-dasharray={animate ? "1" : undefined}
+          class:list={[animate && "animate-draw"]}
+          style={animate ? `animation-delay:${p.delay}ms` : undefined}
+        />
+      ))
+    }
+  </g>
+</svg>

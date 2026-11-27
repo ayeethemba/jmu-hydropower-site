@@ -9,32 +9,58 @@ function studentDetails(s: Student) {
   if (s.minors.length) out.push({ term: s.minors.length > 1 ? "Minors" : "Minor", value: s.minors.join(", ") });
   return out;
 }
+
+const fig = (group: number, i: number) => `4.${group}.${String(i + 1).padStart(2, "0")}`;
 ---
 
-<section id="team" class="bg-slate-50 py-20 sm:py-24">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+<section id="team" class="survey-grid border-b border-rule py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-8">
     <SectionHeader
-      eyebrow="Our Team"
-      title="Students, advisors, and mentors"
-      intro="An interdisciplinary group drawing on Integrated Science and Technology, Geography, Computer Science, and more, supported by JMU faculty and hydropower industry professionals."
+      sheet="04"
+      eyebrow="Team"
+      title="The people behind the project"
+      intro="Students from Integrated Science and Technology, Geography, Computer Science, and more, supported by JMU faculty and hydropower industry professionals."
     />
 
-    <h3 class="mt-14 text-xl font-semibold">Advisors & Mentors</h3>
-    <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        advisors.map((a) => (
-          <PersonCard name={a.name} photo={a.photo} label={a.role} details={[{ value: a.affiliation }]} />
-        ))
-      }
+    <div class="mt-16 grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-3">
+        <h3 class="label border-t border-ink pt-3 text-jmu-purple">Advisors &amp; Mentors</h3>
+        <p class="mt-3 text-sm text-slate-600">{advisors.length} people</p>
+      </div>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-3">
+        {
+          advisors.map((a, i) => (
+            <PersonCard
+              name={a.name}
+              photo={a.photo}
+              fig={fig(1, i)}
+              label={a.role}
+              details={[{ value: a.affiliation }]}
+            />
+          ))
+        }
+      </div>
     </div>
 
-    <h3 class="mt-16 text-xl font-semibold">Student Team</h3>
-    <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        students.map((s) => (
-          <PersonCard name={s.name} photo={s.photo} label={s.year} details={studentDetails(s)} />
-        ))
-      }
+    <div class="mt-20 grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-3">
+        <h3 class="label border-t border-ink pt-3 text-jmu-purple">Student Team</h3>
+        <p class="mt-3 text-sm text-slate-600">{students.length} people</p>
+      </div>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-3">
+        {
+          students.map((s, i) => (
+            <PersonCard
+              name={s.name}
+              photo={s.photo}
+              fig={fig(2, i)}
+              label={s.year}
+              role={s.role}
+              details={studentDetails(s)}
+            />
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
